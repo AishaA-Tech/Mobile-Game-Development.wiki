@@ -23,4 +23,10 @@ The destruction mechanic was changed to a disabling mechanic (only for the click
 
 The result:\
 <img width="853" height="480" alt="PoolingObjectsAttempt" src="https://github.com/user-attachments/assets/4bfcb743-1ab2-413d-b3c0-b130f4548b55" />\
-In the hierarchy, the clickable objects are not destroyed. They are enabled and disabled, if there is no disabled clickable to enable
+In the hierarchy, the clickable objects are not destroyed. They are enabled and disabled, if there is no disabled clickable to enable, a new clickable object will be created and added to the pool.
+
+## Fixing overlapping objects
+
+In the game, objects can currently spawn on top of each other. This can decrease the game performance significantly because unity will focus computational resources on unnecessary collision checks. As the objects are of the same type, putting them on different layers and editing the layer collision matrix would be very inefficient.
+An alternative option would be taking away the pooling from clickable objects, and instead utilising unity's enabling and disabling functions. Clickable objects can be put on scene and set to inactive/disabled, put into a list, and randomly be enabled. This would give the illusion of random spawning while fixing the overlapping issue.
+Furthermore, the pooling mechanic can instead be applied to the tap destroy prefab. This will further be elaborated on later.
