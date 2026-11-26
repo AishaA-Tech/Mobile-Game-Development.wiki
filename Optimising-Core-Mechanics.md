@@ -21,3 +21,6 @@ The pooling script required other scripts to be edited. As clickables are pooled
 The destruction mechanic was changed to a disabling mechanic (only for the clickable).\
 <img width="665" height="212" alt="Screenshot 2026-11-08 235239" src="https://github.com/user-attachments/assets/68991708-661d-47c3-8980-2373a1336774" />
 
+The result:\
+<img width="853" height="480" alt="PoolingObjectsAttempt" src="https://github.com/user-attachments/assets/4bfcb743-1ab2-413d-b3c0-b130f4548b55" />\
+In the hierarchy, the clickable objects are not destroyed. They are enabled and disabled, if there is no disabled clickable to enable
