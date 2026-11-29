@@ -61,5 +61,29 @@ As this script is now the main spawning script, there is no need for the old one
 
 ## Fixing Player Tap
 
+Throughout testing my game, I have noticed that tapping the clickables does not function at times. I initially thought it was due to an invisible overlay caused by some coursework files integrated into the game, but after removing them there was no difference.\
+<img width="242" height="87" alt="Screenshot 2026-11-29 153127" src="https://github.com/user-attachments/assets/27af179c-98b1-4aad-8fcc-a4de5356fa94" />
 
+I then looked over the ```PlayerTouch``` script to see if there was anything that could be causing the jittery effect of the player's taps on the screen.
+<img width="850" height="340" alt="Screenshot 2026-11-29 152542" src="https://github.com/user-attachments/assets/d3622108-ee96-46cf-939c-0aa71cefb81d" />\
+There was a break line in the update method where the game checks if the player is tapping the screen. An assumption was made that the break line prevented the player from being able to tap again within a time frame, but after removing this line of code the results were the same.
+
+<img width="853" height="480" alt="FaultyTap" src="https://github.com/user-attachments/assets/34d4dc22-bb93-40f3-ae16-e99a3ca090bc" />\
+The pause in the rate of clicking is not actually a pause, but several attempts to click the clickable. This happens randomly and the cause is not easy to locate.
+
+After some research, I found an online unity forum suggesting to edit the tap radius in project settings. A reference for the forum is provided in my game's readme file ```MobileClickerGameREADME.md``` under Unity Editor References.\
+<img width="750" height="433" alt="Screenshot 2026-11-29 160525" src="https://github.com/user-attachments/assets/4cddb773-0769-463a-8b55-9a6fd650072e" />\
+These are the default settings for the input system.
+
+<img width="552" height="275" alt="Screenshot 2026-11-29 160558" src="https://github.com/user-attachments/assets/e5525153-d589-495a-bf08-b7c93e7de1aa" />\
+I changed the default tap time from 0.2 to 0.5 and then changed the player tap radius from 5 to 25.
+
+The result was the same, but I noticed if I tap and drag ever so slightly the tap does not register, and perhaps that is the issue. First I will try reverting the default tap time to 0.2 and keeping the tap radius at 25. The tap may be registering as a hold instead, so reducing the default tap time to below the hold time and increasing the tap radius should provide different results.
+
+After some testing, I realised the issue is that if the player happens to move their finger while tapping it does not register it as a tap. To double check this, I tried consistently tapping the screen while moving my cursor around.\
+[The Result]\
+<img width="853" height="480" alt="MoveTapisHold" src="https://github.com/user-attachments/assets/dfd15fba-fb9e-4356-814e-10d97ccc5d54" />\
+If the cursor is moving, no taps are registered. Taps are only registered when it stops and taps simultaneously.
+
+# Get help on this...
 
