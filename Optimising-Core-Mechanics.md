@@ -106,6 +106,12 @@ I started off with renaming Score in the ```GameComplete``` script to FinalScore
 <img width="545" height="82" alt="Screenshot 2026-11-29 173638" src="https://github.com/user-attachments/assets/ff48c42c-4651-47b7-9013-815c2899a594" />\
 I then created a serialized field in ```PlayerTouch``` to store the empty game object holding the ```GameComplete``` script. Since the two empty game objects holding each script are on two different scenes, the Completion variable had to reference a prefab and not an instance of a prefab. This ensured that when the next scene loaded, the score would not be lost due to the instance of the Completion game object being newly created. By updating the prefab, the instance would immediately have the final score.
 
+## Adding Haptics to Tap
 
+<img width="387" height="42" alt="Screenshot 2026-11-29 182611" src="https://github.com/user-attachments/assets/13718558-ec14-47a3-bfba-e00b7491a805" />\
+This line of code was added to the tap check in the ```PlayerTouch``` script. Tap vibrations allow the player to know when they have tapped on the screen, it also allows me to know when the tap functions correctly and incorrectly, making this feature great for testing.\
+As the player currently has limited taps, this is one way to let them know their taps are being counted or recorded by the game.
+
+It would be best to consider a UI element that informs the player about how many taps they have left. This will be explored in the UI segment of later development.
 
 
