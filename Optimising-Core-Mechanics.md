@@ -28,5 +28,38 @@ In the hierarchy, the clickable objects are not destroyed. They are enabled and 
 ## Fixing overlapping objects
 
 In the game, objects can currently spawn on top of each other. This can decrease the game performance significantly because unity will focus computational resources on unnecessary collision checks. As the objects are of the same type, putting them on different layers and editing the layer collision matrix would be very inefficient.
+
 An alternative option would be taking away the pooling from clickable objects, and instead utilising unity's enabling and disabling functions. Clickable objects can be put on scene and set to inactive/disabled, put into a list, and randomly be enabled. This would give the illusion of random spawning while fixing the overlapping issue.
+
 Furthermore, the pooling mechanic can instead be applied to the tap destroy prefab. This will further be elaborated on later.
+
+<img width="228" height="45" alt="Screenshot 2026-11-29 140808" src="https://github.com/user-attachments/assets/5292398c-31e9-4c69-b9ab-fd2b6f51e02b" />
+<img width="237" height="36" alt="Screenshot 2026-11-29 143127" src="https://github.com/user-attachments/assets/59cd7753-fa4b-4236-b1a8-3a8d6e09e6bf" />\
+I began by disabling the original spawning empty game object and the empty game object designated for pooling the clickable objects.\
+I then created two new empty game objects, one for a new spawning script and another to contain all the clickable objects on the scene.
+
+<img width="826" height="346" alt="Screenshot 2026-11-29 143314" src="https://github.com/user-attachments/assets/eb289635-05b0-407c-95b4-db10eb5c0598" />\
+The ```ClickableSpawner``` script uses a script. Initially, I wanted the script to automatically add all clickables on scene to the list, but this would not work as ```GameObject.FindGameObjectsWithTag("Clickable")``` only looks for active objects in the game scene. All of the clickables would be disabled at the start of the game. Instead, I decided to manually add each clickable to the list by serializing the field, this would let me drag and drop each item into the unity editor, and would let the script access the items without having to look for them or add them to the list each time the game started.
+
+<img width="652" height="486" alt="Screenshot 2026-11-29 143330" src="https://github.com/user-attachments/assets/f33c77fa-2c78-49c6-9237-1f87afdfdb74" />\
+The IEnumerator used within the script has not changed much. The coroutine now uses the random range method with the list to enable a random clickable, this makes it look as if a clickable is spawning in a random position on screen. As the clickables, disabled or enabled, are spaced apart evenly, they no longer overlap during gameplay and allow the player to only destroy one clickable at a time.\
+The timing between spawns was changed so recording test results would be simpler.
+
+<img width="742" height="257" alt="Screenshot 2026-11-29 143434" src="https://github.com/user-attachments/assets/d5f8735e-361b-421a-98ed-17c9a582bdf7" />\
+In the ```TapAreaDestroy``` script the on trigger method can be kept the same as when pooling objects was initially implemented. The script still disables the clickable when it is tapped, allowing it be randomly enabled again by the previous script. This completes the illusion of random spawning and fixes the issue of overlapping clickables.
+
+<img width="177" height="302" alt="Screenshot 2026-11-29 143507" src="https://github.com/user-attachments/assets/f301bd46-0954-44a9-b9ac-dde2d5db29b8" />
+<img width="580" height="456" alt="Screenshot 2026-11-29 143523" src="https://github.com/user-attachments/assets/7b1e0830-c60b-42e1-8629-e638c4204d9a" />
+<img width="242" height="427" alt="Screenshot 2026-11-29 143601" src="https://github.com/user-attachments/assets/68c1039f-0c5a-415f-acf8-8b969a596c1c" />
+
+Here is the placing of clickables on the scene, the disabling of clickables in the hierarchy, and the dragging and dropping of on scene clickables into the serialized list from the spawning script.
+
+[The result]\
+<img width="853" height="480" alt="FixedOverlapping" src="https://github.com/user-attachments/assets/d225910d-feff-4b1d-b804-3670eb7c9127" />\
+As this script is now the main spawning script, there is no need for the old one. Instead of deleting the script, I have decided to put it into an unused scripts folder. This is so if any other mechanics require similar code, it can easily be redone. The unused scripts will be deleted at the end of development.\
+<img width="220" height="157" alt="Screenshot 2026-11-29 151838" src="https://github.com/user-attachments/assets/4524c4da-ea3e-422a-bf0c-18775b613b72" />
+
+## Fixing Player Tap
+
+
+
