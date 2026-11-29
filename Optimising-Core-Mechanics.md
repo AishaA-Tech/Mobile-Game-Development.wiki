@@ -87,3 +87,25 @@ If the cursor is moving, no taps are registered. Taps are only registered when i
 
 # Get help on this...
 
+## Fixing Score Bug
+
+<img width="920" height="336" alt="Screenshot 2026-11-29 180128" src="https://github.com/user-attachments/assets/4920a100-5f06-49a8-89a0-23f360059beb" />\
+This bug was due to the structure of the ```TapAreaDestroy``` script. The on trigger method would destroy the object with the script and then increase the score afterwards. Although the code would still run and the score would increase as expected, from time to time there would be random decreases in the score. Destroying the object before the score is updated was the reason why.
+
+<img width="753" height="277" alt="Screenshot 2026-11-29 173655" src="https://github.com/user-attachments/assets/10c2af81-a8bb-4129-8520-5674bc0902d8" />\
+Here is the new structure of the method.\
+[The Result]\
+<img width="853" height="480" alt="ScoreBugFixed" src="https://github.com/user-attachments/assets/c0e00d62-664e-4d6c-82f3-3794a8acfc34" />
+
+The next main issue was the final score not displaying. Every playthrough, regardless of the score, the game completion screen would not display the final score. After inspecting the hierarchy and scripts in each scene, I realised this was due to the score variable not being preserved.\
+<img width="340" height="294" alt="Screenshot 2026-11-29 181202" src="https://github.com/user-attachments/assets/fdbc98b9-b043-4247-ba53-3382a48de362" />\
+<img width="853" height="493" alt="Screenshot 2026-11-29 173612" src="https://github.com/user-attachments/assets/4f5309fc-f042-4cf9-af4e-ba45c97a2d01" />\
+I started off with renaming Score in the ```GameComplete``` script to FinalScore.
+
+<img width="617" height="120" alt="Screenshot 2026-11-29 173644" src="https://github.com/user-attachments/assets/c06787c2-dc16-4317-a618-4772209fa6df" />\
+<img width="545" height="82" alt="Screenshot 2026-11-29 173638" src="https://github.com/user-attachments/assets/ff48c42c-4651-47b7-9013-815c2899a594" />\
+I then created a serialized field in ```PlayerTouch``` to store the empty game object holding the ```GameComplete``` script. Since the two empty game objects holding each script are on two different scenes, the Completion variable had to reference a prefab and not an instance of a prefab. This ensured that when the next scene loaded, the score would not be lost due to the instance of the Completion game object being newly created. By updating the prefab, the instance would immediately have the final score.
+
+
+
+
